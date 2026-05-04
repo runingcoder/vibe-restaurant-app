@@ -1,0 +1,92 @@
+# =============================================================================
+# Python / Django
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+ENV/
+.env
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+*.pot
+*.pyc
+
+# Static files collected
+staticfiles/
+
+# =============================================================================
+# Node.js / React
+# =============================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build output
+dist/
+build/
+*.local
+
+# =============================================================================
+# IDE / Editor
+# =============================================================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# =============================================================================
+# Docker
+# =============================================================================
+# Don't ignore docker-compose.yml or Dockerfiles, but ignore temp files
+*.log
+
+# =============================================================================
+# Environment files (keep templates, ignore actual secrets)
+# =============================================================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# But DO track example env files
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# =============================================================================
+# Coverage / Testing
+# =============================================================================
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# =============================================================================
+# Misc
+# =============================================================================
+*.bak
+*.tmp
+*.temp
