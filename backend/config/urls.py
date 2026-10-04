@@ -14,9 +14,11 @@ schema_view = get_schema_view(
         title="Yummy Dashboard API",
         default_version='v1',
         description="Restaurant Management Dashboard API",
+        contact=openapi.Contact(email="admin@yummy.com"),
     ),
     public=True,
     permission_classes=[permissions.AllowAny],
+    authentication_classes=[],  # No auth required to view schema
 )
 
 urlpatterns = [

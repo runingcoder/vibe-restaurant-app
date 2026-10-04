@@ -35,6 +35,8 @@
  * />
  */
 
+import { useState } from 'react';
+
 interface PaginationProps {
   currentPage: number;
   totalCount: number;
@@ -53,10 +55,44 @@ function Pagination({
   onPageChange,
 }: PaginationProps) {
   /**
+   * LOCAL STATE FOR PAGE INPUT
+   * We use a separate state so the input can be edited freely
+   * before submitting (on Enter or blur)
+   */
+  const [pageInput, setPageInput] = useState('');
+  const [showError, setShowError] = useState(false);
+
+  /**
    * Calculate total pages
    * Math.ceil rounds up (10 items / 3 per page = 4 pages, not 3)
    */
   const totalPages = Math.ceil(totalCount / pageSize);
+
+  /**
+   * Handle page input submission
+   * Validates the input and navigates to the page if valid
+   */
+  const handlePageInputSubmit = () => {
+    const pageNum = parseInt(pageInput, 10);
+    
+    if (isNaN(pageNum) || pageNum < 1 || pageNum > totalPages) {
+      setShowError(true);
+      setTimeout(() => setShowError(false), 2000);
+      return;
+    }
+    
+    onPageChange(pageNum);
+    setPageInput('');
+  };
+
+  /**
+   * Handle Enter key in page input
+   */
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      handlePageInputSubmit();
+    }
+  };
 
   /**
    * Don't render if only 1 page
@@ -154,6 +190,29 @@ function Pagination({
         >
           Next →
         </button>
+
+        {/* PAGE INPUT - Go to specific page */}
+        <div className="flex items-center gap-2 ml-4 pl-4 border-l border-gray-300">
+          <span className="text-sm text-gray-600">Go to:</span>
+          <input
+            type="number"
+            min={1}
+            max={totalPages}
+            value={pageInput}
+            onChange={(e) => setPageInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onBlur={() => pageInput && handlePageInputSubmit()}
+            placeholder="#"
+            className={`w-16 px-2 py-1.5 text-sm border rounded-lg text-center
+                       focus:outline-none focus:ring-2 focus:ring-yummy-orange/50
+                       ${showError ? 'border-red-500 bg-red-50' : 'border-gray-300'}`}
+          />
+          {showError && (
+            <span className="text-xs text-red-500">
+              1-{totalPages}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

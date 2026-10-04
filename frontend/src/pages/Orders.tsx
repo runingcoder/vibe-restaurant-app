@@ -11,6 +11,7 @@ import {
   useOrders, 
   useTables,
   useCategories,
+  useCreateOrder,
   useUpdateOrderStatus,
   useDeleteOrder,
 } from '../hooks/useApi';
@@ -176,6 +177,13 @@ function CreateOrderModal({ onClose }: { onClose: () => void }) {
   const [notes, setNotes] = useState('');
 
   const { data: tables } = useTables('available');
+  
+  /**
+   * CREATE ORDER MUTATION
+   * Uses useCreateOrder hook which calls POST /api/orders/
+   * On success, it invalidates orders, tables, and dashboard queries
+   */
+  const createOrderMutation = useCreateOrder();
   const { data: menuItems } = useQuery({
     queryKey: ['menuItems', 'all'],
     queryFn: getAllMenuItems,
@@ -218,6 +226,28 @@ function CreateOrderModal({ onClose }: { onClose: () => void }) {
   };
 
   const total = selectedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  /**
+   * HANDLE ORDER SUBMISSION
+   * Transforms local state into the API format and calls mutation
+   */
+  const handleCreateOrder = async () => {
+    if (selectedTable === 0 || selectedItems.length === 0) return;
+    
+    try {
+      await createOrderMutation.mutateAsync({
+        table: selectedTable,
+        notes: notes || undefined,
+        items: selectedItems.map(item => ({
+          menu_item_id: item.menu_item_id,
+          quantity: item.quantity,
+        })),
+      });
+      onClose(); // Close modal on success
+    } catch {
+      // Error is already handled by the mutation's onError
+    }
+  };
 
   // Group menu items by category
   const itemsByCategory = (menuItems || [])
@@ -352,10 +382,11 @@ function CreateOrderModal({ onClose }: { onClose: () => void }) {
       <div className="flex justify-end gap-3 pt-4 border-t mt-4">
         <button onClick={onClose} className="btn-secondary">Cancel</button>
         <button
-          disabled={selectedTable === 0 || selectedItems.length === 0}
+          onClick={handleCreateOrder}
+          disabled={selectedTable === 0 || selectedItems.length === 0 || createOrderMutation.isPending}
           className="btn-primary disabled:opacity-50"
         >
-          Create Order
+          {createOrderMutation.isPending ? 'Creating...' : 'Create Order'}
         </button>
       </div>
     </div>

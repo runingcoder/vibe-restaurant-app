@@ -182,8 +182,36 @@ INTERNAL_IPS = ["127.0.0.1", "localhost"]
 # Swagger Configuration
 # =============================================================================
 SWAGGER_SETTINGS = {
-    "SECURITY_DEFINITIONS": {
-        "Basic": {"type": "basic"},
-        "Bearer": {"type": "apiKey", "name": "Authorization", "in": "header"},
-    }
+    # Show request body input fields
+    'DEFAULT_MODEL_RENDERING': 'example',
+    
+    # Enable session auth for Swagger UI (shows login button)
+    'USE_SESSION_AUTH': True,
+    'LOGIN_URL': '/admin/login/',
+    'LOGOUT_URL': '/admin/logout/',
+    
+    # Persist authorization between requests
+    'PERSIST_AUTH': True,
+    
+    # Security definitions for auth methods
+    'SECURITY_DEFINITIONS': {
+        'Basic': {'type': 'basic'},
+        'Bearer': {
+            'type': 'apiKey',
+            'name': 'Authorization',
+            'in': 'header',
+            'description': 'JWT token. Format: Bearer <token>'
+        },
+    },
+    
+    # Operations sorting
+    'OPERATIONS_SORTER': 'alpha',
+    'TAGS_SORTER': 'alpha',
+    
+    # Deep linking (allows sharing URLs to specific endpoints)
+    'DEEP_LINKING': True,
+    
+    # Display options
+    'DISPLAY_OPERATION_ID': False,
+    'DOC_EXPANSION': 'list',
 }

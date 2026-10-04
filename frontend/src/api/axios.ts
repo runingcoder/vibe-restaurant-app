@@ -49,7 +49,7 @@ import { getAuthState, authActions } from '../stores/authStore';
  */
 const api = axios.create({
   // Base URL for all requests - comes from environment variable
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8002/api',
   
   // Request timeout (30 seconds)
   timeout: 30000,
@@ -184,7 +184,7 @@ api.interceptors.response.use(
         // Call refresh endpoint
         // Note: Using axios directly, not our instance (to avoid interceptors)
         const response = await axios.post(
-          `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/auth/refresh/`,
+          `${import.meta.env.VITE_API_URL || 'http://localhost:8002/api'}/auth/refresh/`,
           { refresh: refreshToken }
         );
         

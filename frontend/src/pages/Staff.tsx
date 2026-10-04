@@ -499,6 +499,22 @@ function Staff() {
               <option value="chef">Chef</option>
             </select>
           </div>
+
+          {/* CLEAR FILTERS BUTTON - Only show when filters are active */}
+          {(search || roleFilter) && (
+            <button
+              onClick={() => {
+                setSearch('');
+                setRoleFilter('');
+                setPage(1);
+              }}
+              className="px-4 py-2 text-sm text-gray-600 bg-gray-100 
+                         hover:bg-gray-200 rounded-lg transition-colors
+                         flex items-center gap-2"
+            >
+              ✕ Clear Filters
+            </button>
+          )}
         </div>
       </div>
 

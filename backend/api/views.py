@@ -17,6 +17,8 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from django_filters.rest_framework import DjangoFilterBackend
+from drf_yasg.utils import swagger_auto_schema
+from drf_yasg import openapi
 
 from .models import Category, MenuItem, Table, Order, OrderItem
 from .serializers import (
@@ -66,6 +68,7 @@ class UserViewSet(viewsets.ModelViewSet):
     - POST /api/users/{id}/change_password/ - Change password
     """
     queryset = User.objects.all()
+    serializer_class = UserSerializer  # Default for GET requests
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['username', 'email', 'first_name', 'last_name']
     filterset_fields = ['role', 'is_active']
@@ -78,6 +81,21 @@ class UserViewSet(viewsets.ModelViewSet):
         elif self.action in ['update', 'partial_update']:
             return UserUpdateSerializer
         return UserSerializer
+    
+    @swagger_auto_schema(request_body=UserCreateSerializer)
+    def create(self, request, *args, **kwargs):
+        """Create a new user"""
+        return super().create(request, *args, **kwargs)
+    
+    @swagger_auto_schema(request_body=UserUpdateSerializer)
+    def update(self, request, *args, **kwargs):
+        """Update a user"""
+        return super().update(request, *args, **kwargs)
+    
+    @swagger_auto_schema(request_body=UserUpdateSerializer)
+    def partial_update(self, request, *args, **kwargs):
+        """Partially update a user"""
+        return super().partial_update(request, *args, **kwargs)
     
     @action(detail=False, methods=['get'])
     def me(self, request):
@@ -150,6 +168,16 @@ class MenuItemViewSet(viewsets.ModelViewSet):
     ordering_fields = ['name', 'price', 'created_at']
     ordering = ['category', 'name']
     
+    @swagger_auto_schema(request_body=MenuItemSerializer)
+    def create(self, request, *args, **kwargs):
+        """Create a new menu item"""
+        return super().create(request, *args, **kwargs)
+    
+    @swagger_auto_schema(request_body=MenuItemSerializer)
+    def update(self, request, *args, **kwargs):
+        """Update a menu item"""
+        return super().update(request, *args, **kwargs)
+    
     @action(detail=True, methods=['post'])
     def toggle_availability(self, request, pk=None):
         """Toggle menu item availability"""
@@ -183,6 +211,20 @@ class TableViewSet(viewsets.ModelViewSet):
     ordering = ['number']
     pagination_class = None  # Return all tables
     
+    @swagger_auto_schema(request_body=TableSerializer)
+    def create(self, request, *args, **kwargs):
+        """Create a new table"""
+        return super().create(request, *args, **kwargs)
+    
+    @swagger_auto_schema(request_body=TableSerializer)
+    def update(self, request, *args, **kwargs):
+        """Update a table"""
+        return super().update(request, *args, **kwargs)
+    
+    @swagger_auto_schema(request_body=openapi.Schema(
+        type=openapi.TYPE_OBJECT,
+        properties={'status': openapi.Schema(type=openapi.TYPE_STRING, enum=['available', 'occupied', 'reserved', 'maintenance'])}
+    ))
     @action(detail=True, methods=['post'])
     def update_status(self, request, pk=None):
         """Update table status"""
@@ -219,6 +261,7 @@ class OrderViewSet(viewsets.ModelViewSet):
     - DELETE /api/orders/{id}/remove_item/ - Remove item from order
     """
     queryset = Order.objects.select_related('table', 'waiter').prefetch_related('items__menu_item').all()
+    serializer_class = OrderSerializer  # Default for GET requests
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_fields = ['status', 'table', 'waiter']
     search_fields = ['notes', 'table__number']
@@ -231,6 +274,21 @@ class OrderViewSet(viewsets.ModelViewSet):
         elif self.action in ['update', 'partial_update']:
             return OrderUpdateSerializer
         return OrderSerializer
+    
+    @swagger_auto_schema(request_body=OrderCreateSerializer)
+    def create(self, request, *args, **kwargs):
+        """Create a new order"""
+        return super().create(request, *args, **kwargs)
+    
+    @swagger_auto_schema(request_body=OrderUpdateSerializer)
+    def update(self, request, *args, **kwargs):
+        """Update an order"""
+        return super().update(request, *args, **kwargs)
+    
+    @swagger_auto_schema(request_body=OrderUpdateSerializer)
+    def partial_update(self, request, *args, **kwargs):
+        """Partially update an order"""
+        return super().partial_update(request, *args, **kwargs)
     
     @action(detail=True, methods=['post'])
     def update_status(self, request, pk=None):

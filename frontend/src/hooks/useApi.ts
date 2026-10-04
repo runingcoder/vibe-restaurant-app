@@ -49,29 +49,20 @@ import {
   useQuery, 
   useMutation, 
   useQueryClient,
-  UseQueryOptions,
-  UseMutationOptions,
 } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
 import * as api from '../api/endpoints';
 import { getErrorMessage } from '../api/axios';
 import type {
-  User,
   UserCreateData,
   UserUpdateData,
-  Category,
   CategoryCreateData,
-  MenuItem,
   MenuItemCreateData,
-  Table,
   TableCreateData,
-  Order,
   OrderCreateData,
   OrderStatus,
   TableStatus,
-  DashboardStats,
-  PaginatedResponse,
 } from '../types';
 
 // =============================================================================

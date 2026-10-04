@@ -22,6 +22,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'react-hot-toast'
 import App from './App'
 import './index.css'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 /**
  * TANSTACK QUERY (React Query) SETUP
@@ -73,6 +74,20 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <QueryClientProvider client={queryClient}>
         {/* Our main application */}
         <App />
+        
+        {/* 
+          TANSTACK QUERY DEVTOOLS
+          =======================
+          This adds a floating icon (🔧) in the bottom-left corner.
+          Click it to see:
+          - All cached queries and their keys
+          - Cache state (fresh, stale, fetching)
+          - Actual data stored in each query
+          - Mutations history
+          
+          Only shows in development mode!
+        */}
+        <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
         
         {/* Toast notification container - renders toasts at top-right */}
         <Toaster 
